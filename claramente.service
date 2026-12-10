@@ -1,0 +1,15 @@
+[Unit]
+Description=Claramente — ISP Connectivity Monitor
+After=network.target
+
+[Service]
+Type=simple
+ExecStartPre=-mkdir -p %h/.claramente
+ExecStart=%h/.local/bin/claramente
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target
